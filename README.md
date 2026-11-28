@@ -3,6 +3,11 @@
 An AI-powered analytics application that enables users
 to query historical retail data using natural language.
 
+
+## Live Demo
+
+[Launch InsightBI](https://insightbi-vvpczsnhdqhr4zx6xcbkpj.streamlit.app)
+
 ## Key Features
 
 - Natural language to SQL generation using Gemini
