@@ -13,6 +13,18 @@ st.set_page_config(
     layout="wide"
 )
 
+from src.bootstrap import initialize_database
+
+
+@st.cache_resource
+def setup_database():
+    initialize_database()
+    return True
+
+
+with st.spinner("Initializing retail database..."):
+    setup_database()
+
 VERSION = DB_PATH.stat().st_mtime_ns
 APP_VERSION = "2.0"
 

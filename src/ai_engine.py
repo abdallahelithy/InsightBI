@@ -1,3 +1,5 @@
+from src.rate_limit import check_rate_limit
+import os
 import time
 from google.genai.errors import ServerError
 from pathlib import Path
@@ -7,7 +9,13 @@ from google.genai import types
 from pydantic import BaseModel, model_validator
 
 ROOT = Path(__file__).resolve().parents[1]
-key = dotenv_values(ROOT / ".env")["GEMINI_API_KEY"]
+key = (
+    os.getenv("GEMINI_API_KEY")
+    or dotenv_values(ROOT / ".env").get("GEMINI_API_KEY")
+)
+
+if not key:
+    raise RuntimeError("Gemini API key is missing.")
 
 client = genai.Client(api_key=key)
 MODEL = "gemini-3.1-flash-lite"
@@ -64,6 +72,7 @@ Rules:
 
 
 def _generate_response_once(question):
+    check_rate_limit()
     response = client.models.generate_content(
         model=MODEL,
         contents=question,

@@ -1,3 +1,4 @@
+from src.rate_limit import check_rate_limit
 import json
 from google.genai import types
 from src.ai_engine import client, MODEL
@@ -47,6 +48,7 @@ def interpret_results(question, df):
         )
     })
 
+    check_rate_limit()
     response = client.models.generate_content(
         model=MODEL,
         contents=payload,
