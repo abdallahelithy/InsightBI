@@ -1,0 +1,12 @@
+.venv/
+.env
+__pycache__/
+.DS_Store
+data/
+*.db
+
+*.bak
+.streamlit/secrets.toml
+
+.env*
+!.env.example
